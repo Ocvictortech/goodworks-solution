@@ -3,6 +3,10 @@ let defaultData = null;
 let siteData = null;
 let activeCategory = 'All';
 
+function isAdminPath() {
+  return /(?:^|\/)admin\/?$/i.test(window.location.pathname) || window.location.hash === '#admin';
+}
+
 // Initialize site
 async function initSite() {
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -22,7 +26,7 @@ async function initSite() {
 
   renderAll();
 
-  if (window.location.hash === '#admin') {
+  if (isAdminPath()) {
     openAdminModal();
   }
 }
@@ -292,19 +296,17 @@ function setupContactForm() {
 // Admin Dashboard
 function setupAdminModal() {
   const modal = document.getElementById('admin-modal');
-  const openBtn = document.getElementById('open-admin-btn');
   const closeBtn = document.getElementById('close-admin-btn');
   const loginForm = document.getElementById('admin-login-form');
   const authError = document.getElementById('admin-auth-error');
 
-  openBtn.addEventListener('click', openAdminModal);
   closeBtn.addEventListener('click', closeAdminModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeAdminModal();
   });
 
   window.addEventListener('hashchange', () => {
-    if (window.location.hash === '#admin') openAdminModal();
+    if (isAdminPath()) openAdminModal();
   });
 
   loginForm.addEventListener('submit', (e) => {
