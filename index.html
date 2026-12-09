@@ -32,6 +32,7 @@
         <a href="#value">Why Goodworks</a>
         <a href="#about">About</a>
         <a href="#works">Works &amp; Products</a>
+        <button type="button" class="nav-store-btn" id="nav-open-store-btn">Shop for Laptops</button>
         <a href="#focus">Focus Areas</a>
         <a href="#values">Core Values</a>
         <a href="#contact" class="nav-cta">Contact Us</a>
@@ -56,6 +57,9 @@
             <a href="#works" class="btn btn-ghost" id="hero-secondary-cta">
               Explore Our Works
             </a>
+            <button type="button" class="btn btn-ghost" id="hero-laptop-cta">
+              Shop for Laptops
+            </button>
           </div>
         </div>
 
@@ -227,6 +231,53 @@
     </div>
   </footer>
 
+  <!-- Full-Screen Laptop Store Overlay -->
+  <div class="store-overlay" id="laptop-store-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="store-title">
+    <div class="store-topbar">
+      <div class="container store-topbar-inner">
+        <div class="store-brand-wrap">
+          <span class="store-badge-pill">Payment on Delivery</span>
+          <strong id="store-title">Goodworks Laptop Store</strong>
+        </div>
+        <button type="button" class="btn btn-ghost-dark btn-back-site" id="close-store-btn">
+          &larr; Back to Website
+        </button>
+      </div>
+    </div>
+
+    <div class="container store-body">
+      <div class="store-hero-banner">
+        <div>
+          <h2>Quality Tested Laptops Ready for Work &amp; Study</h2>
+          <p id="store-subtitle">
+            Tested, reliable laptops for students, educators, professionals, and businesses — with Payment on Delivery.
+          </p>
+        </div>
+        <div class="store-trust-chips">
+          <span>Tested &amp; Verified</span>
+          <span>Payment on Delivery</span>
+          <span>Direct WhatsApp Order</span>
+        </div>
+      </div>
+
+      <div class="store-toolbar">
+        <span class="store-count" id="store-count-label">Showing laptops</span>
+        <div class="filter-bar" id="store-filter-bar">
+          <button type="button" class="filter-btn active" data-stock-filter="all">All Units</button>
+          <button type="button" class="filter-btn" data-stock-filter="in-stock">In Stock Only</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="laptops-grid"></div>
+
+      <div class="store-more-wrap" id="store-more-wrap" hidden>
+        <button type="button" class="btn btn-primary" id="load-more-laptops-btn">
+          View More Laptops
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Admin Dashboard Modal -->
   <div class="admin-backdrop" id="admin-modal" hidden>
     <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
@@ -240,7 +291,7 @@
 
       <!-- Auth View -->
       <div id="admin-auth-view" class="admin-body">
-        <p>Enter your Admin PIN to manage projects, update site details, and export your <code>data.json</code> file for GitHub Pages.</p>
+        <p>Enter your Admin PIN to manage works, laptop store inventory, site details, and export your <code>data.json</code> file for GitHub Pages.</p>
         <form id="admin-login-form" class="admin-stack">
           <div class="form-group">
             <label for="admin-pin-input">Admin PIN</label>
@@ -255,6 +306,7 @@
       <div id="admin-workspace" class="admin-body" hidden>
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-tab="tab-projects">Works &amp; Products</button>
+          <button type="button" class="admin-tab" data-tab="tab-laptops">Laptop Store</button>
           <button type="button" class="admin-tab" data-tab="tab-details">Company &amp; Contact</button>
           <button type="button" class="admin-tab" data-tab="tab-export">Export &amp; GitHub</button>
         </div>
@@ -316,7 +368,61 @@
           </div>
         </div>
 
-        <!-- Tab 2: Details -->
+        <!-- Tab 2: Laptop Store -->
+        <div id="tab-laptops" class="admin-tab-content">
+          <form id="laptop-editor-form" class="admin-card-box admin-stack">
+            <h3 id="laptop-form-heading">Add Laptop to Store</h3>
+            <input type="hidden" id="lap-id" />
+
+            <div class="form-group">
+              <label for="lap-name">Laptop Name &amp; Key Specs</label>
+              <input type="text" id="lap-name" required placeholder="e.g., HP EliteBook 840 G5 (Core i5, 8GB RAM, 256GB SSD)" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="lap-price">Price</label>
+                <input type="text" id="lap-price" required placeholder="e.g., ₦320,000" />
+              </div>
+              <div class="form-group">
+                <label for="lap-condition">Condition Badge (Optional)</label>
+                <input type="text" id="lap-condition" placeholder="e.g., UK Used • Grade A or Brand New" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lap-status">Availability Status</label>
+              <select id="lap-status">
+                <option value="true">In Stock (Available for Order)</option>
+                <option value="false">Sold Out</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="lap-desc">Description &amp; Highlights</label>
+              <textarea id="lap-desc" rows="3" required placeholder="Battery life, screen size, who it is best suited for..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="lap-image-file">Upload Laptop Photo (Auto-compressed for fast loading)</label>
+              <input type="file" id="lap-image-file" accept="image/*" />
+              <label for="lap-image-url" class="sub-label">Or Photo URL / Path</label>
+              <input type="text" id="lap-image-url" placeholder="https://... or images/laptop1.jpg" />
+            </div>
+
+            <div class="form-actions-row">
+              <button type="submit" class="btn btn-primary" id="save-laptop-btn">Save Laptop</button>
+              <button type="button" class="btn btn-ghost-dark" id="cancel-laptop-edit-btn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="admin-list-wrap">
+            <h3>Laptops in Store</h3>
+            <div id="admin-laptops-list" class="admin-items-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Details -->
         <div id="tab-details" class="admin-tab-content">
           <form id="details-editor-form" class="admin-stack">
             <div class="form-group">
@@ -360,7 +466,7 @@
           </form>
         </div>
 
-        <!-- Tab 3: Export -->
+        <!-- Tab 4: Export -->
         <div id="tab-export" class="admin-tab-content">
           <div class="admin-card-box admin-stack">
             <h3>Publish Changes to GitHub Pages</h3>
