@@ -4,6 +4,7 @@
   "heroSubheadline": "We turn real-world educational and operational challenges into practical digital tools, frameworks, and consulting solutions that help people work smarter, learn deeper, and grow with purpose.",
   "primaryCtaText": "Contact Us for Digital Solutions & Consulting",
   "secondaryCtaText": "Explore Our Works",
+  "laptopCtaText": "Shop for Laptops",
   "valuePillars": [
     {
       "title": "Practical Systems Over Theory",
@@ -106,5 +107,30 @@
       "ctaUrl": "#contact"
     }
   ],
+  "laptopStore": {
+    "title": "Goodworks Laptop Store",
+    "subtitle": "Tested, reliable laptops for students, educators, professionals, and businesses — with Payment on Delivery.",
+    "pageLimit": 6,
+    "items": [
+      {
+        "id": "lap-1",
+        "name": "HP EliteBook 840 G5 (Core i5, 8GB RAM, 256GB SSD)",
+        "price": "₦320,000",
+        "condition": "UK Used • Grade A",
+        "inStock": true,
+        "description": "Slim aluminium business laptop with backlit keyboard, sharp 14-inch display, and solid battery life—ideal for teaching, office work, and daily productivity.",
+        "image": ""
+      },
+      {
+        "id": "lap-2",
+        "name": "Dell Latitude 5400 (Core i5 8th Gen, 8GB RAM, 256GB SSD)",
+        "price": "₦295,000",
+        "condition": "UK Used • Grade A",
+        "inStock": true,
+        "description": "Durable, fast-booting laptop built for students, researchers, and everyday multitasking with reliable battery backup.",
+        "image": ""
+      }
+    ]
+  },
   "adminPin": "2026"
 }
