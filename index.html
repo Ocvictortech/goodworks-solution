@@ -489,5 +489,31 @@
   </div>
 
   <script src="app.js"></script>
+<!-- Telegram Mini App Initialization -->
+<script>
+(function () {
+  const tg = window.Telegram?.WebApp;
+
+  if (!tg) {
+    console.log("Goodworks running outside Telegram.");
+    return;
+  }
+
+  // Notify Telegram that the app is ready
+  tg.ready();
+
+  // Expand the application
+  tg.expand();
+
+  // Synchronize Telegram theme
+  tg.setHeaderColor("bg_color");
+  tg.setBackgroundColor("bg_color");
+
+  // Identify Telegram environment
+  document.documentElement.classList.add("telegram-webapp");
+
+  console.log("Goodworks Telegram Mini App initialized.");
+})();
+</script>
 </body>
 </html>
